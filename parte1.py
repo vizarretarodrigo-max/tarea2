@@ -25,3 +25,13 @@ if validar_temperatura(lectura_sensor):
 else:
     print("Estado del motor: Operativo y estable.")
 
+# Paso por valor (el parámetro 'ajuste' es una copia local)
+def calibrar_sensor(temperatura, ajuste):
+    temperatura_calibrada = temperatura + ajuste
+    return temperatura_calibrada
+
+# En el bloque principal, agregar:
+print("\n--- Modo Calibración ---")
+ajuste_tecnico = 2.5
+lectura_sensor = calibrar_sensor(lectura_sensor, ajuste_tecnico)
+print(f"Temperatura tras calibración de +{ajuste_tecnico}°C: {lectura_sensor}°C")
